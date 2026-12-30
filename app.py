@@ -1,5 +1,11 @@
 
 import streamlit as st
+def safe_df(data):
+    data = data.copy()
+    for col in data.columns:
+        if data[col].dtype == object:
+            data[col] = data[col].astype(str)
+    return data
 import pandas as pd
 import numpy as np
 import joblib
@@ -44,7 +50,7 @@ if uploaded_file is not None:
     df = pd.read_csv(uploaded_file)
 
     st.write("Uploaded Dataset Preview")
-    st.dataframe(df.head())
+    st.dataframe(safe_df(df.head()))
 
     missing = [col for col in FEATURES if col not in df.columns]
 
